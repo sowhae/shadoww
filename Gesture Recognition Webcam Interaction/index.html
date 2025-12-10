@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Gestures</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Spotlight Screen 1A -->
+        <div id="screen-1a" class="screen active">
+            <img src="https://www.figma.com/api/mcp/asset/fd5ff0f6-1062-4ca4-8fdf-4ea20de977b9" alt="Spotlight" class="bg-image">
+            <div id="hint-button" class="hint-icon">
+                <img src="https://www.figma.com/api/mcp/asset/d08def7d-a332-4793-b7f7-114aaa19989d" alt="Hint">
+            </div>
+        </div>
+
+        <!-- Gesture Icons Screen 1B -->
+        <div id="screen-1b" class="screen">
+            <img src="https://www.figma.com/api/mcp/asset/95955b45-4920-4148-8210-2d541d3d28e2" alt="Background" class="bg-image">
+            <img src="https://www.figma.com/api/mcp/asset/71e3703e-58b4-4894-88c3-b8eaaec53753" alt="Gesture Icons" class="gesture-icons">
+            <div class="hint-icon">
+                <img src="https://www.figma.com/api/mcp/asset/479e6675-0d13-45b1-be56-c1793ace0195" alt="Hint">
+            </div>
+        </div>
+
+        <!-- Rabbit Screen 2A -->
+        <div id="screen-2a" class="screen">
+            <img src="https://www.figma.com/api/mcp/asset/1e719b93-9f8e-483f-9bc5-5df4eb5a0258" alt="Background" class="bg-image">
+            <img src="https://www.figma.com/api/mcp/asset/2f0d3cf4-22ec-451f-a974-4538aa86ec7b" alt="Rabbit" class="animal-image">
+            <div class="hint-icon">
+                <img src="https://www.figma.com/api/mcp/asset/634a317c-1fd2-4b13-8034-cda1d01c1679" alt="Hint">
+            </div>
+        </div>
+
+        <!-- Elephant Screen 2B -->
+        <div id="screen-2b" class="screen">
+            <img src="https://www.figma.com/api/mcp/asset/02fee4fe-f029-408f-ac1f-174e7e219756" alt="Background" class="bg-image">
+            <img src="https://www.figma.com/api/mcp/asset/e6bd60f7-869e-4a32-865d-da6977a73351" alt="Elephant" class="animal-image">
+            <div class="hint-icon">
+                <img src="https://www.figma.com/api/mcp/asset/22cc2182-c87d-4a33-bf17-c37e0fd681b1" alt="Hint">
+            </div>
+        </div>
+
+        <!-- Butterfly Screen 2C -->
+        <div id="screen-2c" class="screen">
+            <img src="https://www.figma.com/api/mcp/asset/71b3626f-90c7-4843-b6db-2e3a220bd834" alt="Background" class="bg-image">
+            <img src="https://www.figma.com/api/mcp/asset/e35ebab5-fc20-4930-9a3b-740288728b72" alt="Butterfly" class="animal-image">
+            <div class="hint-icon">
+                <img src="https://www.figma.com/api/mcp/asset/3a0bd58d-9906-440d-a412-04fa20225205" alt="Hint">
+            </div>
+        </div>
+
+        <!-- Dog/Wolf Screen 2D -->
+        <div id="screen-2d" class="screen">
+            <img src="https://www.figma.com/api/mcp/asset/8ea215af-8374-44c9-a6fb-f83a2c52a78b" alt="Background" class="bg-image">
+            <img src="https://www.figma.com/api/mcp/asset/d21c408a-eba0-42f5-8f83-741ac41b807f" alt="Dog" class="animal-image">
+            <div class="hint-icon">
+                <img src="https://www.figma.com/api/mcp/asset/4d230a10-adc9-4afb-b663-aa0adb6624a6" alt="Hint">
+            </div>
+        </div>
+
+        <!-- Animated Rabbit Screen 3A -->
+        <div id="screen-3a" class="screen">
+            <div class="animated-rabbit"></div>
+        </div>
+    </div>
+
+    <!-- Hidden video element for webcam -->
+    <video id="webcam" autoplay playsinline></video>
+    <canvas id="output-canvas"></canvas>
+
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
