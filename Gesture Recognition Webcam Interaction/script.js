@@ -108,32 +108,40 @@ function detectGesture(landmarks) {
 
 // Handle detected gestures
 function handleGesture(gesture) {
-    // Only process gestures when on screen 1b (gesture icons visible)
-    if (currentScreen !== '1b') {
+    // Process gestures from screens 1a, 1b, and animal screens (2a-2d)
+    const activeScreens = ['1a', '1b', '2a', '2b', '2c', '2d'];
+    if (!activeScreens.includes(currentScreen)) {
         return;
     }
+
+    const screenMap = {
+        'rabbit': '2a',
+        'elephant': '2b',
+        'butterfly': '2c',
+        'dog': '2d'
+    };
+
+    const animationMap = {
+        'rabbit': '3a',
+        'elephant': '3b',
+        'butterfly': '3c',
+        'dog': '3d'
+    };
 
     // If this is a new gesture, start timing
     if (gesture !== lastDetectedGesture) {
         gestureStartTime = Date.now();
         lastDetectedGesture = gesture;
-        
+
         // Show the corresponding animal screen immediately
-        const screenMap = {
-            'rabbit': '2a',
-            'elephant': '2b',
-            'butterfly': '2c',
-            'dog': '2d'
-        };
-        
         showScreen(screenMap[gesture]);
     } else {
         // Check if gesture has been held long enough
         const holdTime = Date.now() - gestureStartTime;
-        
-        if (holdTime >= HOLD_DURATION && gesture === 'rabbit') {
-            // Animate to screen 3a for rabbit
-            showScreen('3a');
+
+        if (holdTime >= HOLD_DURATION) {
+            // Animate to corresponding animated screen
+            showScreen(animationMap[gesture]);
             gestureStartTime = null;
             lastDetectedGesture = null;
         }
